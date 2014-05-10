@@ -20,4 +20,9 @@ Remember the auto-generated script file `vendor/autoload.php`? we need that auto
 And the `init` method initializes the data sources to ConnectionManager, but it won't
 create these connections unless you need to operate your model records.
 
+Now, please run this script to make sure it works for you:
+
+```sh
+$ php app.php
+```
 
