@@ -72,3 +72,15 @@ db
     └── database.yml
 ```
 
+To convert your schema into SQL and import to your database, you may run:
+
+```
+$ lazy sql
+```
+```
+Building Table SQL for MyApp\Model\BookSchema
+Building Index SQL for MyApp\Model\BookSchema
+Building Foreign Key SQL for MyApp\Model\BookSchema
+Setting migration timestamp to 1399712909
+Done. 1 schema tables were generated into data source 'default'.
+```
