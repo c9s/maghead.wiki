@@ -15,5 +15,7 @@ Welcome to the LazyRecord wiki!
 
 [[Setting up Configuration]]
 
+[[Initialization]]
+
 [[Using Connection Manager]]
 
