@@ -1,0 +1,35 @@
+If your database loader runs smoothly, you may now create your own model schema file:
+
+```sh
+$ vim src/MyApp/Model/BookSchema.php
+```
+
+Put the content below to the file:
+
+```php
+namespace MyApp\Model;
+use LazyRecord\Schema;
+
+class BookSchema extends Schema
+{
+    public function schema()
+    {
+        $this->column('title')
+            ->varchar(80)
+            ->label('Book Title')
+            ;
+        $this->column('author')
+            ->varchar(20)
+            ->label('Book Author')
+            ;
+        $this->column('price')
+            ->integer()
+            ->label('Book Price')
+            ->default(299)
+            ;
+    }
+}
+```
+
+
+
