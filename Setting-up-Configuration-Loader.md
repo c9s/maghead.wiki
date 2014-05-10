@@ -1,0 +1,28 @@
+First, you need to create a config file in YAML format, and paste the config content to `db/config/database.yml`:
+
+```sh
+$ mkdir -p db/config/database.yml
+$ cat > db/config/database.yml
+```
+
+```yaml
+---
+bootstrap:
+  - vendor/autoload.php
+schema:
+  auto_id: 1
+  paths:
+    - src/App/Model
+data_sources:
+  default:
+    dsn: 'mysql:host=localhost;dbname=test'
+    user: root
+    pass: 123123
+```
+
+Please note the `vendor/autoload.php` is your application bootstrap script, if you don't have one, you may change the bootstrap script path to generated autoloader script `vendor/autoload.php`.
+
+The `schema.paths` denotes the paths where you define your model schema files.
+
+The `auto_id` denotes the auto-defined primary key (id), so you don't need to define the id primary key in every schema files.
+
