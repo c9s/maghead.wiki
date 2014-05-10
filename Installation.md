@@ -1,3 +1,5 @@
+### Installing LazyRecord through Composer
+
 LazyRecord supports installation through composer, you may specify the requirement in your `composer.json` config file to install LazyRecord:
 
 ```json
@@ -29,5 +31,17 @@ After the installation, you shall see an auto-generated script `vendor/autoload.
 ```sh
 $ php vendor/autoload.php
 ```
+
+
+## Installing LazyRecord command-line tool
+
+Simply download the lazyrecord command-line tool:
+
+    $ curl -O http://raw.github.com/c9s/LazyRecord/master/lazy
+    $ chmod +x lazy
+
+Move it to your PATH path like `/usr/bin`
+
+    $ mv lazy /usr/bin
 
 
