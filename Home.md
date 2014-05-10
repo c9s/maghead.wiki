@@ -31,7 +31,7 @@ Move it to your PATH path like `/usr/bin`
 
 ## Getting Started
 
-[[Setting up Configuration Loader]]
+[[Setting up Configuration]]
 
 [[Using Connection Manager]]
 
