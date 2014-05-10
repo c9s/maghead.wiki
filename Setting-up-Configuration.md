@@ -46,7 +46,7 @@ Making link => .lazy.yml
 Done.
 ```
 
-### Setting up Database
+### Creating Database
 
 If you want to use PostgreSQL or MySQL as your backend database, you can create your database through the 
 `create-db` command provided by `lazy`:
