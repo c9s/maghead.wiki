@@ -5,6 +5,8 @@ $ mkdir -p db/config/database.yml
 $ cat > db/config/database.yml
 ```
 
+And the content below is your config:
+
 ```yaml
 ---
 bootstrap:
