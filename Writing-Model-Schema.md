@@ -32,10 +32,10 @@ class BookSchema extends Schema
 }
 ```
 
-Then you may run `build-schema` command to compile the schema into static class files:
+Then you may run `schema` command to compile the schema into static class files:
 
 ```sh
-$ lazy build-schema
+$ lazy schema
 ```
 ```
 Found schema classes
@@ -72,7 +72,22 @@ db
     └── database.yml
 ```
 
-To convert your schema into SQL and import to your database, you may run:
+To load these classes in your application, you need to define autoload rules in your composer.json, for example, I have an application with `MyApp` namespace located in `src/MyApp/` directory:
+
+```json
+{
+    "require": {
+       "corneltek/lazyrecord": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "MyApp\\": "src/MyApp/"
+        }
+    }
+}
+```
+
+Then, to convert your schema into SQL and import to your database, you may run:
 
 ```
 $ lazy sql
