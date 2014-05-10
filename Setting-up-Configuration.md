@@ -17,9 +17,11 @@ schema:
     - src/App/Model
 data_sources:
   default:
-    dsn: 'mysql:host=localhost;dbname=test'
+    driver: mysql
+    database: hello
+    host: localhost
     user: root
-    pass: 123123
+    pass: qwer1234
 ```
 
 Please note the `vendor/autoload.php` is your application bootstrap script, if you don't have one, you may change the bootstrap script path to generated autoloader script `vendor/autoload.php`.
