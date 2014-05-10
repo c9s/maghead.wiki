@@ -43,6 +43,18 @@ Building MyApp\Model\BookSchema
 Done
 ```
 
+To see the generated files, you may run `tree` to see the directory structure:
 
-
+```sh
+$ tree src
+src
+└── MyApp
+    └── Model
+        ├── Book.php
+        ├── BookBase.php
+        ├── BookCollection.php
+        ├── BookCollectionBase.php
+        ├── BookSchema.php
+        └── BookSchemaProxy.php
+```
 
