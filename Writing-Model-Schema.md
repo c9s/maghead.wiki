@@ -84,3 +84,16 @@ Building Foreign Key SQL for MyApp\Model\BookSchema
 Setting migration timestamp to 1399712909
 Done. 1 schema tables were generated into data source 'default'.
 ```
+
+If you want to rebuild the tables to your database, you may specify `--rebuild` option to the end of command:
+
+```
+$ lazy sql --rebuild
+```
+```
+Building Table SQL for MyApp\Model\BookSchema
+Building Index SQL for MyApp\Model\BookSchema
+Building Foreign Key SQL for MyApp\Model\BookSchema
+Setting migration timestamp to 1399712996
+Done. 1 schema tables were generated into data source 'default'.
+```
