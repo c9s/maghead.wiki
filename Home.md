@@ -31,6 +31,8 @@ Move it to your PATH path like `/usr/bin`
 
 ## Getting Started
 
+[[Installation]]
+
 [[Setting up Configuration]]
 
 [[Using Connection Manager]]
