@@ -9,6 +9,7 @@ $ cat > app.php
 And paste the content below to the file:
 
 ```php
+<?php
 require 'vendor/autoload.php';
 $config = new LazyRecord\ConfigLoader;
 $config->load( __DIR__ . '/db/config/database.yml');
@@ -25,4 +26,6 @@ Now, please run this script to make sure it works for you:
 ```sh
 $ php app.php
 ```
+
+The command above should run silently without any error.
 
