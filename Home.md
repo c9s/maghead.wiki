@@ -17,5 +17,7 @@ Welcome to the LazyRecord wiki!
 
 [[Initialization]]
 
+[[Writing Model Schema]]
+
 [[Using Connection Manager]]
 
