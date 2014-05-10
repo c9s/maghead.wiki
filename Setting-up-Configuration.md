@@ -18,7 +18,7 @@ schema:
 data_sources:
   default:
     driver: mysql
-    database: hello
+    database: myapp
     host: localhost
     user: root
     pass: qwer1234
@@ -53,4 +53,6 @@ If you want to use PostgreSQL or MySQL as your backend database, you can create 
 
 ```sh
 $ lazy create-db
+creating database myapp...
+Done
 ```
