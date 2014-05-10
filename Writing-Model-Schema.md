@@ -47,6 +47,8 @@ To see the generated files, you may run `tree` to see the directory structure:
 
 ```sh
 $ tree src
+```
+```
 src
 └── MyApp
     └── Model
@@ -56,5 +58,17 @@ src
         ├── BookCollectionBase.php
         ├── BookSchema.php
         └── BookSchemaProxy.php
+```
+
+And your config file structure should be like this:
+
+```
+$ tree db
+```
+```
+db
+└── config
+    ├── database.php
+    └── database.yml
 ```
 
