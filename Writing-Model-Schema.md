@@ -7,6 +7,7 @@ $ vim src/MyApp/Model/BookSchema.php
 Put the content below to the file:
 
 ```php
+<?php
 namespace MyApp\Model;
 use LazyRecord\Schema;
 
