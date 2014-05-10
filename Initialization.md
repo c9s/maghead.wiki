@@ -1,0 +1,23 @@
+LazyRecord's connection manager manages your database connections. To initialise the database connection for your application, you need to setup `LazyRecord\ConfigLoader` to prepare the connection settings.
+
+You may now create a PHP script (which is the entry point of your application):
+
+```sh
+$ cat > app.php
+```
+
+And paste the content below to the file:
+
+```php
+require 'vendor/autoload.php';
+$config = new LazyRecord\ConfigLoader;
+$config->load( __DIR__ . '/db/config/database.yml');
+$config->init();
+```
+
+Remember the auto-generated script file `vendor/autoload.php`? we need that autoloader script to load LazyRecord classes automatically through the spl_autoload_ functions.
+
+And the `init` method initializes the data sources to ConnectionManager, but it won't
+create these connections unless you need to operate your model records.
+
+
