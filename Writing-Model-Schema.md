@@ -32,5 +32,17 @@ class BookSchema extends Schema
 }
 ```
 
+Then you may run `build-schema` command to compile the schema into static class files:
+
+```sh
+$ lazy build-schema
+```
+```
+Found schema classes
+Building MyApp\Model\BookSchema
+Done
+```
+
+
 
 
