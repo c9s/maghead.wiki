@@ -1,3 +1,5 @@
+### LazyRecord Configuration
+
 First, you need to create a config file in YAML format, and paste the config content to `db/config/database.yml`:
 
 ```sh
