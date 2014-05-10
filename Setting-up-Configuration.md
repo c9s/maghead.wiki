@@ -28,3 +28,18 @@ The `schema.paths` denotes the paths where you define your model schema files.
 
 The `auto_id` denotes the auto-defined primary key (id), so you don't need to define the id primary key in every schema files.
 
+
+### Connecting Configuration With The Command-line tool
+
+LazyRecord command-line tool is named `lazy`, which reads your configuration through a symlink `.lazy.php`. The symlink points to your database configuration file.
+
+You may run `lazy build-conf` to build your configuration and create the config symlink:
+
+```sh
+$ lazy build-conf db/config/database.yml
+```
+```
+Building config from db/config/database.yml
+Making link => .lazy.yml
+Done.
+```
