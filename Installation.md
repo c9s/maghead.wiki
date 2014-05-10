@@ -1,6 +1,6 @@
 ### Installing LazyRecord through Composer
 
-LazyRecord supports installation through composer, you may specify the requirement in your `composer.json` config file to install LazyRecord:
+LazyRecord supports installation through Composer package manager, you may specify the requirement in your `composer.json` config file in your project to install LazyRecord:
 
 ```json
 {
