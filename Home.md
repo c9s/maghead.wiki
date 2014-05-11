@@ -17,7 +17,7 @@ Welcome to the LazyRecord wiki!
 
 [[Creating Database]]
 
-[[Initialization]]
+[[Initializing Config Loader]]
 
 [[Writing Model Schema]]
 
