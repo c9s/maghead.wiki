@@ -19,10 +19,12 @@ class BookSchema extends Schema
             ->varchar(80)
             ->label('Book Title')
             ;
+
         $this->column('author')
             ->varchar(20)
             ->label('Book Author')
             ;
+
         $this->column('price')
             ->integer()
             ->label('Book Price')
@@ -39,8 +41,25 @@ $ lazy schema
 ```
 ```
 Found schema classes
-Building MyApp\Model\BookSchema
+Checking MyApp\Model\BookSchema...
 Done
+Comparing...
++ table 'books'              src/MyApp/Model/Book.php
+  + title            varchar(80)     isa:str, label:Book Title
+  + author           varchar(20)     isa:str, label:Book Author
+  + price            integer         isa:int, label:Book Price
+  + id               integer         isa:int
+```
+
+The `schema` subcommand is actually combined by two commands: "schema build"
+and "schema diff", which builds the class files and compares the schemaes with
+defined tables in database, It shows you the diff output, so you may know the
+difference after you modified the schema files.
+
+If you want to see the diff output only, you may run:
+
+```sh
+$ lazy schema diff
 ```
 
 To see the generated files, you may run `tree` to see the directory structure:
@@ -112,3 +131,16 @@ Building Foreign Key SQL for MyApp\Model\BookSchema
 Setting migration timestamp to 1399712996
 Done. 1 schema tables were generated into data source 'default'.
 ```
+
+If you want to clean up all auto-generated files, you may run:
+
+```
+$ lazy schema clean
+```
+
+The command above will delete all auto-generated class files, but keep the
+schema, model, collection classes.
+
+
+
+
