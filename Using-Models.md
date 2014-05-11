@@ -26,6 +26,7 @@ To check if there is an error, simply use:
 ```php
 if ( $ret->success ) {
     // success operation...
+    echo $ret->message, "\n";
 
 } else {
     // if failed...
@@ -36,6 +37,7 @@ if ( $ret->success ) {
     }
 }
 ```
+
 
 
 
