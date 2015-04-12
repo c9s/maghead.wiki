@@ -28,7 +28,11 @@ abstract class MetricValueSchema extends TemplateSchema
         $schemas = array();
 
         $schema = new self;
-        $schema->table('co2');
+        $schema->table('clicks');
+        $schemas[] = $schema;
+
+        $schema = new self;
+        $schema->table('page_views');
         $schemas[] = $schema;
 
         return $schemas;
