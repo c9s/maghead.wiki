@@ -21,6 +21,8 @@ Welcome to the LazyRecord wiki!
 
 [[Writing Model Schema]]
 
+[[Using Template Schema]]
+
 [[Using Models]]
 
 [[Using Connection Manager]]
