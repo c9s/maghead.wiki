@@ -27,5 +27,7 @@ Welcome to the LazyRecord wiki!
 
 [[Using Connection Manager]]
 
+[[Built-in Mixin Schemas]]
+
 [[Advanced Model Schema]]
 
