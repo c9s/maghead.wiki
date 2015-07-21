@@ -194,7 +194,7 @@ You don't need to write the alter table syntax by hands, LazyRecord provides a s
 to help you migrate the database schema:
 
 ```
-$ lazy migrate -U
+$ lazy migrate automatic
 ```
 ```
 Loading schema objects...
