@@ -139,6 +139,8 @@ $this->column('role')
 
 ### Generating find methods
 
+LazyRecord provides find method generator to improve the query performance, the find methods are much faster than the generic `load` method. To use it, simply add `findable()` on your columns:
+
 ```php
 $this->column('title')
     ->varchar(80)
