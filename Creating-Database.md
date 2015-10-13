@@ -2,7 +2,7 @@ If you want to use PostgreSQL or MySQL as your backend database, you can create 
 `create-db` command provided by `lazy`:
 
 ```sh
-$ lazy create-db
+$ lazy db create
 creating database myapp...
 Done
 ```
