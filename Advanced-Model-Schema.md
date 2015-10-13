@@ -137,7 +137,26 @@ $this->column('role')
     ->validValues(array('user','admin','guest'));
 ```
 
-Defining ValidValues with label
+### Generating find methods
+
+```php
+$this->column('title')
+    ->varchar(80)
+    ->label('Book Title')
+    ->findable()
+    ;
+```
+
+This will generates `findByTitle` method in your base model class, so you can do:
+
+```php
+$ret = $book->findByTitle('Somehow');
+```
+
+Please note that the generated `findByTitle` method doesn't support value deflating, so you have to type cast the value by yourself.
+
+
+### Defining ValidValues with label
 
 ```php
 $this->column('bar')
