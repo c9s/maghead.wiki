@@ -53,6 +53,11 @@ class CopyColumnData_1448943278
 }
 ```
 
+### Importing new schemas
 
+```
+$this->importSchema(new OrderSchema);
+$this->improtSchema(new OrderItemSchema);
+```
 
 
