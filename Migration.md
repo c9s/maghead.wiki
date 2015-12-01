@@ -76,4 +76,24 @@ $column->integer()->unsigned();
 $this->addColumn('order_items', $column);
 ```
 
+### Modifying column
 
+```php
+$column = new DeclareColumn('cnt');
+$column->integer()->unsigned();
+$this->modifyColumn('order_items', $column);
+```
+
+### Dropping column
+
+```php
+$column = new DeclareColumn('cnt');
+$column->integer()->unsigned();
+$this->dropColumn('order_items', $column);
+```
+
+### Dropping column by column name
+
+```php
+$this->dropColumnByName('order_items', 'unused_column');
+```
