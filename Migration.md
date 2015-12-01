@@ -48,6 +48,7 @@ class CopyColumnData_1448943278
     }
     public function downgrade()
     {
+        $this->query('UPDATE roles SET UPPER(identity)');
     }
 }
 ```
