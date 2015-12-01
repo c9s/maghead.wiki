@@ -55,9 +55,25 @@ class CopyColumnData_1448943278
 
 ### Importing new schemas
 
-```
+```php
 $this->importSchema(new OrderSchema);
 $this->improtSchema(new OrderItemSchema);
+```
+
+### Creating new table
+
+```php
+$this->createTable(function($s) {
+    $s->column('title')->varchar(120);
+});
+```
+
+### Adding new column
+
+```php
+$column = new DeclareColumn('cnt');
+$column->integer()->unsigned();
+$this->addColumn('order_items', $column);
 ```
 
 
