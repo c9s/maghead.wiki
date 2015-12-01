@@ -1,0 +1,57 @@
+
+## Automatic Migration
+
+LazyRecord provides a powerful migration feature, you can simply migrate your schema changes without writing any code.
+
+The automatic migration command is pretty simple, simply run:
+
+    php vendor/bin/lazy migration auto
+
+You can also use command alias to execute the automatic migration:
+
+    php vendor/bin/lazy m auto
+
+## Manual Migration
+
+Sometimes you need to migrate the data in your database instead of just changing the table definitions. you use the command below to generate a migration script file:
+
+    $ php vendor/bin/lazy m new CopyColumnData
+    Creating migration script for 'CopyColumnData'
+    Migration script is generated: db/migrations/2015-12-01_CopyColumnData.php
+
+The migration script looks like this:
+
+```php
+<?php
+class CopyColumnData_1448943278
+    extends LazyRecord\Migration\Migration
+{
+    public function upgrade()
+    {
+    }
+    public function downgrade()
+    {
+    }
+}
+```
+
+Then you fill your sql queries into the upgrade method and the downgrade method:
+
+```php
+<?php
+class CopyColumnData_1448943278
+    extends LazyRecord\Migration\Migration
+{
+    public function upgrade()
+    {
+        $this->query('UPDATE roles SET LOWER(identity)');
+    }
+    public function downgrade()
+    {
+    }
+}
+```
+
+
+
+
