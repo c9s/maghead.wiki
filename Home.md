@@ -31,3 +31,5 @@ Welcome to the LazyRecord wiki!
 
 [[Advanced Model Schema]]
 
+[[Migration]]
+
