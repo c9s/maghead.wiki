@@ -61,7 +61,13 @@ class ProductSchema extends DeclareSchema
 ```
 
 
-## Defining unique index on single column
+## Retrieving the CreateIndexQuery object
+
+```php
+$query = $this->index('idx_product_query'); // Returns SQLBuilder\Universal\Query\CreateIndexQuery
+```
+
+## Defining unique index on column object
 
 ```php
 $this->column('identity')->varchar(32)->unique();
