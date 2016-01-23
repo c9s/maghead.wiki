@@ -59,3 +59,10 @@ class ProductSchema extends DeclareSchema
     }
 }
 ```
+
+
+## Defining unique index on single column
+
+```php
+$this->column('identity')->varchar(32)->unique();
+```
