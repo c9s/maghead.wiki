@@ -37,7 +37,7 @@ $ php vendor/autoload.php
 
 Simply download the lazyrecord command-line tool:
 
-    $ curl -O http://raw.github.com/c9s/LazyRecord/master/lazy
+    $ curl -O https://raw.githubusercontent.com/c9s/LazyRecord/master/bin/lazy
     $ chmod +x lazy
 
 Move it to your PATH path like `/usr/bin`
