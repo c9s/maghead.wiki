@@ -1,4 +1,3 @@
-
 ## Automatic Migration
 
 LazyRecord provides a powerful migration feature, which let you migrate your schema changes without writing any code.
