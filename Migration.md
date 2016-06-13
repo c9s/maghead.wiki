@@ -83,6 +83,20 @@ $column->integer()->unsigned();
 $this->modifyColumn('order_items', $column);
 ```
 
+
+### Renaming column
+
+```php
+$column = new DeclareColumn('first_name');
+$column->integer()->unsigned();
+$this->renameColumn('order_items', 'name', $column);
+```
+
+```php
+$schema = new ProductSchema;
+$this->renameColumn('order_items', 'old_name', $schema->getColumn('first_name'));
+```
+
 ### Dropping column
 
 ```php
