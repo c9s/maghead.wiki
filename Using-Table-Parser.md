@@ -1,4 +1,4 @@
-Every ORM implements a table parser in their own, and generalize the API to
+Every ORM implements a table parser on their own, and generalize the API to 
 support different SQL database, but I think this kind of stuff should be
 re-usable.  If you're interested in this, the below part are the API tutorial
 for you to work on:
