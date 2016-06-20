@@ -108,5 +108,5 @@ $this->dropColumn('order_items', $column);
 ### Dropping column by column name
 
 ```php
-$this->dropColumnByName('order_items', 'unused_column');
+$this->dropColumn('order_items', 'unused_column');
 ```
