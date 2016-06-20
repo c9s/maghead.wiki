@@ -2,9 +2,8 @@ Welcome to the LazyRecord wiki!
 
 ## Requirement
 
-- PHP 5.4 or upper.
+- PHP 5.5 or upper.
 - PHP Extensions:
-    - yaml extension
     - pdo
     - mysql, pgsql or sqlite
 
