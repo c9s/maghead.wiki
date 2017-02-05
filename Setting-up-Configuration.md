@@ -11,8 +11,8 @@ And the content below is your config:
 
 ```yaml
 ---
-bootstrap:
-  - vendor/autoload.php
+cli:
+  bootstrap: vendor/autoload.php
 schema:
   auto_id: 1
   paths:
@@ -42,7 +42,7 @@ LazyRecord command-line tool is named `lazy`, which reads your configuration thr
 You may run `lazy build-conf` to build your configuration and create the config symlink:
 
 ```sh
-$ lazy build-conf db/config/database.yml
+$ lazy use db/config/database.yml
 ```
 ```
 Building config from db/config/database.yml
