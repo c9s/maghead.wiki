@@ -1,6 +1,6 @@
 ## Automatic Migration
 
-LazyRecord provides a powerful migration feature, which let you migrate your schema changes without writing any code.
+Maghead ORM provides a powerful migration feature, which let you migrate your schema changes without writing any code.
 
 The automatic migration command is pretty simple, simply run:
 
