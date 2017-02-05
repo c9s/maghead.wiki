@@ -4,17 +4,17 @@ LazyRecord provides a powerful migration feature, which let you migrate your sch
 
 The automatic migration command is pretty simple, simply run:
 
-    php vendor/bin/lazy migration auto
+    php vendor/bin/maghead migration auto
 
 You can also use command alias to execute the automatic migration:
 
-    php vendor/bin/lazy m auto
+    php vendor/bin/maghead m auto
 
 ## Manual Migration
 
 Sometimes you need to migrate the data in your database instead of just changing the table definitions. you use the command below to generate a migration script file:
 
-    $ php vendor/bin/lazy m new CopyColumnData
+    $ php vendor/bin/maghead m new CopyColumnData
     Creating migration script for 'CopyColumnData'
     Migration script is generated: db/migrations/2015-12-01_CopyColumnData.php
 
