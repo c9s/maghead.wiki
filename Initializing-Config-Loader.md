@@ -11,9 +11,10 @@ And paste the content below to the file:
 ```php
 <?php
 require 'vendor/autoload.php';
-$config = new LazyRecord\ConfigLoader;
-$config->load( __DIR__ . '/db/config/database.yml');
-$config->init();
+use Maghead\ConfigLoader;
+use Maghead\Bootstrap;
+$config = ConfigLoader::loadFromFile( __DIR__ . '/db/config/database.yml');
+Bootstrap::setup($config, true);  // true -> prepare connection only
 ```
 
 Remember the auto-generated script file `vendor/autoload.php`? we need that autoloader script to load LazyRecord classes automatically through the spl_autoload_ functions.
