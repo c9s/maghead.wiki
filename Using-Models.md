@@ -5,14 +5,12 @@ To use it, simply `use` that class, and construct the object:
 
 ```php
 use MyApp\Model\Book;
-
-$book = new Book;
 ```
 
 To create a new book, simply type:
 
 ```php
-$ret = $book->create([ 
+$ret = Book::create([ 
     'title' => 'Programming PHP',
     'author' => 'PHP Hackers'
 ]);
@@ -24,21 +22,12 @@ SQL, execution result, validation result or exception (if there is an error).
 To check if there is an error, simply use:
 
 ```php
-if ( $ret->success ) {
+if ( $ret->error ) {
     // success operation...
     echo $ret->message, "\n";
-
-} else {
-    // if failed...
-    if ( $ret->exception ) {
-        // if there is an exception
-    } else {
-        // ....
-    }
 }
+$primaryKeyId = $ret->key;
 ```
-
-
 
 
 
