@@ -1,7 +1,7 @@
 ```php
-use LazyRecord\ConnectionManager;
+use Maghead\Manager\ConnectionManager;
 
-$dbh = ConnectionManager::getInstance()->getConnection('default'); // which returns a PDO connection object.
+$dbh = ConnectionManager::getInstance()->getConnection('master'); // which returns a PDO connection object.
 ```
 
 You may now operate your SQL query with the returned connection as usual:
