@@ -12,4 +12,9 @@ After the installation, you shall see an auto-generated script `vendor/autoload.
 $ php vendor/autoload.php
 ```
 
+And then, make sure it works:
+
+```
+php vendor/bin/maghead 
+```
 
