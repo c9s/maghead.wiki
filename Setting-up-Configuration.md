@@ -1,4 +1,4 @@
-### LazyRecord Configuration
+### Configuration
 
 First, you need to create a config file in YAML format, and paste the config content to `db/config/database.yml`:
 
@@ -37,12 +37,12 @@ The `auto_id` denotes the auto-defined primary key (id), so you don't need to de
 
 ### Connecting Configuration With The Command-line tool
 
-LazyRecord command-line tool is named `lazy`, which reads your configuration through a symlink `.lazy.php`. The symlink points to your database configuration file.
+Maghead ORM command-line tool is named `maghead`, which reads your configuration through a symlink `.lazy.php`. The symlink points to your database configuration file.
 
-You may run `lazy build-conf` to build your configuration and create the config symlink:
+You may run `maghead use` command to build your configuration and create the config symlink:
 
 ```sh
-$ lazy use db/config/database.yml
+$ vendor/bin/maghead use db/config/database.yml
 ```
 ```
 Building config from db/config/database.yml
