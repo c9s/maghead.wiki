@@ -1,0 +1,218 @@
+## Shard Mapping
+
+A shard mapping defines how do we allocate data on different shards.
+
+A shard mapping config may consist of:
+
+1. `tables` table names that use this shard rule.
+2. `key` the shard key on each table we defined in `tables`.
+3. `shards` the data nodes that used for this shard rule.
+4. `chunks` the slices cross the shards used in this rule.
+5. `hash` or `range` the shard method used in this rule.
+
+## Chunks
+
+One SG (Shard Group) consists of nodes for write and nodes for read.
+one SG (Shard Group) may contains one or more chunks.
+
+e.g., one shard may contain one or more chunks:
+
+    Shard1 [ Chunk1, Chunk2, Chunk3, ... ]
+    Shard2 [ Chunk513, Chunk514, Chunk515, ... ]
+    ...
+
+Each chunk has its own chunk name (for its database) and the shard ID:
+
+    c1 => ['shard' => 's1', 'dbname' => 'bossnet_c1'],
+    c2 => ['shard' => 's1', 'dbname' => 'bossnet_c2'],
+    c3 => ['shard' => 's1', 'dbname' => 'bossnet_c3'],
+
+Every chunk maybe applied to the different nodes in the same shard. e.g.
+
+    c1 on the node for read in shard s1.
+
+The above operation select the read node from c1's shard `s1`. for read.
+
+And so, when dispatching a record, we select the chunk first, and then select
+the node for read/write on the related shard.
+
+A shard mapping config looks like this:
+
+    'M_store_id' => [
+        'tables' => ['orders'], // This is something that we will define in the schema.
+        'key' => 'store_id',
+        'shards' => [ 's1', 's2' ],
+        'chunks' => [
+            'c1' => ['shard' => 's1', 'dbname' => 'db_c1'], // the dbname may override the dbname in the DSN of the shard.
+            'c2' => ['shard' => 's1', 'dbname' => 'db_c2'],
+            'c3' => ['shard' => 's1', 'dbname' => 'db_c3'],
+            'c4' => ['shard' => 's2', 'dbname' => 'db_c4'],
+            'c5' => ['shard' => 's2', 'dbname' => 'db_c5'],
+        ],
+        'method' => 'hash',
+    ],
+
+By default, the 'chunks' list is empty. So you have to create chunks first.
+
+
+## Iterating shards of a Model
+
+    $shards = Book::shards(); // returns Shards of the model.
+    foreach ($shards as $shardId => $shard) {
+        $shard; // instance of Maghead\Sharding\Shard
+    }
+
+
+## Shard Manager
+
+Shard Manager manages the connections to shards. the connections used by shards
+are defined in the `data_source` section in the config file.
+
+To create the shard manager, you need two arguments: Config object and
+ConnectionManager instance.
+
+    use Maghead\Sharding\Manager\ShardManager;
+
+    $shardManager = new ShardManager($config, $connectionManager);
+
+To get the shards used by one shard mapping, simply call `getShardsOf` with the
+related shard mapping ID:
+
+    $shards = $shardManager->getShardsOf('M_store_id');
+
+The returned `$shards` is a `Maghead\Sharding\ShardCollection` instance.
+
+To create the shard dispatcher, simply invoke `createDispatcher` on the shard
+collection instance:
+
+    $dispatcher = $shards->createDispatcher();
+
+ShardManager also provides one factory method to help you create the shard dispatcher.
+To create the shard dispatcher, you need to pass the shard mapping ID to return
+the dispatcher that dispatches the shard node for specific sharding rule, e.g.:
+
+    $dispatcher = $shardManager->createShardDispatcherOf('M_store_id');
+
+
+
+
+
+## CRUD Operations
+
+### Global Table CRUD Operations
+
+#### Create operation on global tables
+
+To create a new record on the global table, the repository will first find the
+master node to insert the record to get the primary key of the record.
+
+The second step will be: inserting the newly created record with primary key
+into all shards used by the shard mapping defined in the schema.
+
+The API is the same as when the ORM doesn't use sharding:
+
+    $ret = Store::create([ 'name' => 'Shop III', 'code' => 'BS001' ]);
+
+#### Update operation on global tables
+
+To update a record on the global table, the repository will first find the
+master node to update the record with the primary key.
+
+The second step will be: updating the record with new values by primary key in
+all shards used by the shard mapping defined in the schema.
+
+The API is the same as when the ORM doesn't use sharding:
+
+    $ret = $store->update([ 'code' => 'BS002' ]);
+
+#### Delete operation on global tables
+
+To delete a record on the global table, the repository will first find the
+master node to insert the record to get the primary key of the record.
+
+The second step will be: delete all records existed in all shards used by the
+shard mapping defined in the schema.
+
+
+## Chunks
+
+### Creating Chunks
+
+Initially, one shard might only have one chunk (the shard itself). To split
+the existing one chunk into many chunks, you must run `chunks:init` command to 
+initialize the chunks for a shard mapping:
+
+    maghead shard chunks:init M_store_id 1024
+
+the command above will get the existing shards from `M_store_id`,
+
+    'M_store_id' => [
+        'tables' => ['orders'], // This is something that we will define in the schema.
+        'key' => 'store_id',
+        'shards' => [ 's1', 's2' ],
+        'chunks' => [ ],
+        'hash' => [],
+    ],
+
+The chunk manager then iterate the shards, and the create chunks on each shard,
+a new chunk list will be allocated in the shard mapping config:
+
+    'M_store_id' => [
+        'tables' => ['orders'], // This is something that we will define in the schema.
+        'key'    => 'store_id',
+        'shards' => [ 's1', 's2' ],
+        'chunks' => [
+            'c1' => ['shard' => 's1', 'dbname' => 'db_c1'], // the dbname may override the dbname in the DSN of the shard.
+            'c2' => ['shard' => 's1', 'dbname' => 'db_c2'],
+            'c3' => ['shard' => 's1', 'dbname' => 'db_c3'],
+            'c4' => ['shard' => 's2', 'dbname' => 'db_c4'],
+            'c5' => ['shard' => 's2', 'dbname' => 'db_c5'],
+        ],
+        'hash' => [
+            // pre-allocate more slices
+            't0' => 'c1',
+            't1' => 'c1',
+            't2' => 'c1',
+            't3' => 'c2',
+            't4' => 'c2',
+            't5' => 'c2',
+            // ...
+        ],
+    ],
+
+The chunk manager will then create the database schema on each chunk.
+
+Here is the steps of creating a new chunk:
+
+1. Get shards from the shard mapping
+2. recaluclate the chunks for expanding chunks.
+3. For each new chunk, we give it a new dbname.
+4. Get the connection DSN from the shard.
+5. For each connection, create the database.
+6. Run schema initializer on each connection.
+
+### Spliting Chunks
+
+Splitting is a process that keeps chunks from growing too large.
+
+When a chunk grows beyond a specified chunk size, or if the number of documents
+in the chunk exceeds Maximum Number of Documents Per Chunk to Migrate, Maghead ORM
+splits the chunk based on the shard key values the chunk represent.
+
+A chunk may be split into multiple chunks where necessary.
+
+Splitting chunk is a relatively heavier task. It splits one chunks into two or
+more chunks to reduce the chunk size.
+
+    CREATE TABLE new_chunk.orders LIKE orig_chunk.orders;
+    INSERT INTO new_chunk.orders SELECT * from orig_chunk.orders;
+
+Chunk Split must be done on one mysql connection. (cross databases on the same
+machine)
+
+To split a chunk, please run the command below:
+
+    maghead shard chunks:split c1 4
+
+The command above will split the chunk `c1` into 4 chunks by its shard targets.
+
