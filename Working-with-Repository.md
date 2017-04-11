@@ -1,5 +1,3 @@
-# Repository
-
 ## Creating Repository instance
 
 A repository consists of read connection / write connection and the related table information.
