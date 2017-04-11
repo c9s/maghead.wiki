@@ -140,4 +140,12 @@ DeleteQuery implements `Maghead\Query\Executable` and therefore you can call
 `execute` method.
 
 
+## Extending Repository
+
+(coming soon)
+
+## Utility Methods
+
+(coming soon)
+
 
