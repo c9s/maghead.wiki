@@ -21,7 +21,7 @@ connections, you can simply pass `Maghead\Connection` instances:
 $repo = Book::repo($write, $read);
 ```
 
-If `$read` is omit, then the read connection will be same as `$write`:
+If `$read` is omitted, then the read connection will be same as `$write`:
 
 ```php
 $repo = Book::repo($write);
@@ -38,9 +38,11 @@ parameter types.
 
     To create a record, simply call `::create`.
 
+        ```php
         $ret = Book::masterRepo()->create([
             'title' => 'Programming PHP',
         ]);
+        ```
 
     This method returns `Maghead\Runtime\Result` object.
 
