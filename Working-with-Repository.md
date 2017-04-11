@@ -36,13 +36,11 @@ parameter types.
 
 - `BaseRepo::create(array $args) : Maghead\Runtime\Result`
 
-    To create a record, simply call `::create`.
+    To create a record, simply call `::create`:
 
-```php
         $ret = Book::masterRepo()->create([
             'title' => 'Programming PHP',
         ]);
-```
 
     This method returns `Maghead\Runtime\Result` object.
 
