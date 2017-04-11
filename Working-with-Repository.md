@@ -38,11 +38,11 @@ parameter types.
 
     To create a record, simply call `::create`.
 
-        ```php
+```php
         $ret = Book::masterRepo()->create([
             'title' => 'Programming PHP',
         ]);
-        ```
+```
 
     This method returns `Maghead\Runtime\Result` object.
 
