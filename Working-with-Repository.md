@@ -82,28 +82,39 @@ Find the record base on the condition array.
 
 #### `BaseRepo::findByPrimaryKey($key)`
 
-    Find the record by the given primary key.
+Find the record by the given primary key.
+
+```php
+$book = Book::masterRepo()->findByPrimaryKey(23);
+```
 
 #### `BaseRepo::findByKeys(array $conditions, array $keys)`
 
-    Find the record base on the condition array, the condition array will be filtered by the keys.
-    This method calls `::findWith` with the filtered condition array.
+Find the record base on the condition array, the condition array will be filtered by the keys.
+This method calls `::findWith` with the filtered condition array.
+
+```php
+$book = Book::masterRepo()->findByKeys([
+    'author' => 'John',
+    'other_info' => '....',
+], ['author']);
+```
 
 #### `BaseRepo::load($condition)`
 
-    Find the record base on either primary key or a condition array.
+Find the record base on either primary key or a condition array.
 
-    Note: this method is slower than `findWith` or `findByPrimaryKey` if you
-    know what will be used to find the record.
+Note: this method is slower than `findWith` or `findByPrimaryKey` if you
+know what will be used to find the record.
 
 #### `BaseRepo::loadForUpdate($condition)`
 
-    Find the record base on either primary key or a condition array.
+Find the record base on either primary key or a condition array.
 
-    This method executes SQL query with `SELECT ... FOR UPDATE` syntax to
-    provide the row-level lock for the selected row.
+This method executes SQL query with `SELECT ... FOR UPDATE` syntax to
+provide the row-level lock for the selected row.
 
-    Note: this method is only supported for MySQL.
+Note: this method is only supported for MySQL.
 
 ## Creating query object from Repository
 
@@ -175,5 +186,4 @@ DeleteQuery implements `Maghead\Query\Executable` and therefore you can call
 ## Utility Methods
 
 (coming soon)
-
 
