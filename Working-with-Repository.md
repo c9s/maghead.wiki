@@ -27,6 +27,11 @@ If `$read` is omit, then the read connection will be same as `$write`:
 $repo = Book::repo($write);
 ```
 
+You can also create the repository instance with the data source IDs, e.g.,
+
+```php
+$repo = Book::repo('node1', 'node2');
+```
 
 Generally, if you don't need to customize the connections, calling
 `::masterRepo` will be faster than `::repo` since it doesn't check the
