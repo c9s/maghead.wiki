@@ -22,6 +22,8 @@ Welcome to the LazyRecord wiki!
 
 [[Using Template Schema]]
 
+[[Working with Repository]]
+
 [[Using Models]]
 
 [[Using Connection Manager]]
