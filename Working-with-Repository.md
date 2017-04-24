@@ -40,39 +40,63 @@ parameter types.
 
 ## Creating records
 
-- `BaseRepo::create(array $args) : Maghead\Runtime\Result`
+#### `BaseRepo::create(array $args) : Maghead\Runtime\Result`
 
-    To create a record, simply call `::create`.
+To create a record, simply call `::create`.
 
         $ret = Book::masterRepo()->create([
             'title' => 'Programming PHP',
         ]);
 
-    This method returns `Maghead\Runtime\Result` object.
+This method returns `Maghead\Runtime\Result` object.
+
+## Moving records between Repositories
+
+#### `BaseRepo::move(BaseRepo $target) : Maghead\Runtime\Result`
+
+Maghead Repository provides `move` method to let you move a record from repo A to repo B.
+
+```php
+$order = Order::masterRepo()->create([ 'amount' => 100 ]);
+$repo1 = Order::repo('shard1');
+$ret = $order->move($repo1);
+```
+
+Please note that `BaseRepo::move(BaseRepo $target)` method removes the local primary key (auto incremental integer primary key) to prevent duplicated primary key issues.
+
+#### `BaseRepo::import(BaseRepo $target) : Maghead\Runtime\Result`
+
+To keep the local primary key, use `::import` instead:
+
+```php
+$order = Order::masterRepo()->create([ 'amount' => 100 ]);
+$repo1 = Order::repo('shard1');
+$ret = $order->import($repo1);
+```
 
 ## Finding records
 
-- `BaseRepo::findWith(array $conditions)`
+#### `BaseRepo::findWith(array $conditions)`
 
-    Find the record base on the condition array.
+Find the record base on the condition array.
 
-- `BaseRepo::findByPrimaryKey($key)`
+#### `BaseRepo::findByPrimaryKey($key)`
 
     Find the record by the given primary key.
 
-- `BaseRepo::findByKeys(array $conditions, array $keys)`
+#### `BaseRepo::findByKeys(array $conditions, array $keys)`
 
     Find the record base on the condition array, the condition array will be filtered by the keys.
     This method calls `::findWith` with the filtered condition array.
 
-- `BaseRepo::load($condition)`
+#### `BaseRepo::load($condition)`
 
     Find the record base on either primary key or a condition array.
 
     Note: this method is slower than `findWith` or `findByPrimaryKey` if you
     know what will be used to find the record.
 
-- `BaseRepo::loadForUpdate($condition)`
+#### `BaseRepo::loadForUpdate($condition)`
 
     Find the record base on either primary key or a condition array.
 
@@ -80,7 +104,6 @@ parameter types.
     provide the row-level lock for the selected row.
 
     Note: this method is only supported for MySQL.
-
 
 ## Creating query object from Repository
 
