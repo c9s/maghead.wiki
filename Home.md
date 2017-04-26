@@ -12,7 +12,7 @@ Welcome to the LazyRecord wiki!
 
 [[Getting Started]]
 
-[[Writing Schema]]
+[[Defining Schema]]
 
 [[Working with Repository]]
 
