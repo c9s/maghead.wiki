@@ -37,15 +37,19 @@ schema:
   auto_id: 1
   paths:
     - src/App/Model
-data_source:
-  default: master
-  nodes:
-    master:
-      driver: mysql
-      database: myapp
-      host: localhost
-      user: root
-      pass: qwer1234
+instance:
+  local:
+    driver: mysql
+    host: localhost
+    user: root
+    pass: qwer1234
+databases:
+  master:
+    driver: mysql
+    database: myapp
+    host: localhost
+    user: root
+    pass: qwer1234
 ```
 
 Please note the `vendor/autoload.php` is your application bootstrap script, if you don't have one, you may change the bootstrap script path to generated autoloader script `vendor/autoload.php`.
