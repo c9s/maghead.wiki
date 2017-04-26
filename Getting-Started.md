@@ -85,6 +85,14 @@ creating database myapp...
 Done
 ```
 
+If you'd like to drop the database and recreate a new database, you can run `recreate`
+
+```sh
+$ maghead db recreate master
+recreating database myapp...
+Done
+```
+
 ### Setting up Environment
 
 LazyRecord's connection manager manages your database connections. To initialise the database connection for your application, you need to setup `Maghead\ConfigLoader` to prepare the connection settings.
@@ -160,6 +168,20 @@ And then you can build the static class files by running the command below:
 maghead schema build
 ```
 
+### Building tables
+
+If it's the first time to build the table, you can run the command below to build up the database schemas:
+
+```sh
+maghead sql
+```
+
+If you need to rebuild everything, you can run this:
+
+```sh
+maghead sql --rebuild
+```
+
 ### Creating some Todos
 
 Remember the app.php file that you just created?
@@ -194,4 +216,36 @@ foreach ($titles as $title) {
     }
 }
 ```
+
+### Querying the todos
+
+To query all the todos that you just created, you can use TodoCollection:
+
+```php
+use Todos\Model\TodoCollection;
+
+$todos = new TodoCollection;
+foreach ($todos as $todo ) {
+    echo $todo->id , ' - ' , $todo->title, "\n";
+}
+```
+
+By default, `TodoCollection` connects to the master database (the primary one named as "master").
+
+Now let's add some conditions:
+
+```php
+use Todos\Model\TodoCollection;
+
+$todos = new TodoCollection;
+$todos->where()->is('done', true);
+
+foreach ($todos as $todo ) {
+    echo $todo->id , ' - ' , $todo->title, "\n";
+}
+```
+
+
+
+
 
