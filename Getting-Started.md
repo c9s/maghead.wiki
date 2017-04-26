@@ -245,6 +245,8 @@ foreach ($todos as $todo ) {
 }
 ```
 
+For more details, please see the example code <https://github.com/maghead/maghead/tree/master/examples/todos>
+
 
 
 
