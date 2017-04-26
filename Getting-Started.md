@@ -36,7 +36,7 @@ cli:
 schema:
   auto_id: 1
   paths:
-    - src/App/Model
+    - src/TodoApp/Model
 instance:
   local:
     driver: mysql
@@ -118,4 +118,80 @@ $ php app.php
 ```
 
 The command above should run silently without any error.
+
+### Adding Schema
+
+Put the content below the the file `src/TodoApp/Model/TodoSchema.php`:
+
+```php
+<?php
+
+namespace TodoApp\Model;
+
+use Maghead\DeclareSchema;
+
+class TodoSchema extends DeclareSchema
+{
+    public function schema()
+    {
+        $this->column('title')
+            ->varchar(80)
+            ->label('Todo')
+            ;
+
+        $this->column('done')
+            ->boolean()
+            ->label('Done')
+            ->default(false)
+            ;
+    }
+}
+```
+
+And then running the command below should show you the list
+
+```sh
+maghead schema list
+```
+
+And then you can build the static class files by running the command below:
+
+```sh
+maghead schema build
+```
+
+### Creating some Todos
+
+Remember the app.php file that you just created?
+
+```php
+<?php
+require '../../vendor/autoload.php';
+
+use Maghead\ConfigLoader;
+use Maghead\Bootstrap;
+
+// **** include this line to use Todo quickly ****
+use Todos\Model\Todo;
+
+$config = ConfigLoader::loadFromFile('db/config/database.yml');
+Bootstrap::setup($config);
+
+// **** define the todo ****
+$titles = [
+    ['title' => 'Attend the design meeting'],
+    ['title' => 'Buy some fruits'],
+    ['title' => 'Fix the bugs'],
+];
+
+foreach ($titles as $title) {
+    $ret = Todo::create([
+        'title' => 'Attend the design meeting'
+    ]);
+    if ($ret->error) {
+        echo $ret->message , "\n";
+        var_dump($ret);
+    }
+}
+```
 
