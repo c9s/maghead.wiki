@@ -18,8 +18,6 @@ Welcome to the LazyRecord wiki!
 
 [[Using Models]]
 
-[[Using Connection Manager]]
-
 [[Built-in Mixin Schemas]]
 
 [[Managing Databases]]
@@ -30,10 +28,11 @@ Welcome to the LazyRecord wiki!
 
 ## Advanced
 
+[[Using Connection Manager]]
+
 [[Sharding]]
 
 [[Using Template Schema]]
 
 [[Advanced Model Schema]]
-
 
