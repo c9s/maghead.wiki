@@ -14,12 +14,6 @@ Welcome to the LazyRecord wiki!
 
 [[Writing Model Schema]]
 
-[[Using Template Schema]]
-
-[[Managing Databases]]
-
-[[Sharding]]
-
 [[Working with Repository]]
 
 [[Using Models]]
@@ -28,7 +22,18 @@ Welcome to the LazyRecord wiki!
 
 [[Built-in Mixin Schemas]]
 
-[[Advanced Model Schema]]
+[[Managing Databases]]
+
+## Production
 
 [[Migration]]
+
+## Advanced
+
+[[Sharding]]
+
+[[Using Template Schema]]
+
+[[Advanced Model Schema]]
+
 
