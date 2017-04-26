@@ -9,7 +9,7 @@ Put the content below to the file:
 ```php
 <?php
 namespace MyApp\Model;
-use LazyRecord\Schema;
+use Maghead\Schema;
 
 class BookSchema extends Schema
 {
@@ -37,7 +37,7 @@ class BookSchema extends Schema
 Then you may run `schema` command to compile the schema into static class files:
 
 ```sh
-$ lazy schema
+$ maghead schema
 ```
 ```
 Found schema classes
@@ -59,7 +59,7 @@ difference after you modified the schema files.
 If you want to see the diff output only, you may run:
 
 ```sh
-$ lazy schema diff
+$ maghead schema diff
 ```
 
 To see the generated files, you may run `tree` to see the directory structure:
@@ -96,7 +96,7 @@ To load these classes in your application, you need to define autoload rules in 
 ```json
 {
     "require": {
-       "corneltek/lazyrecord": "*"
+       "corneltek/magheadrecord": "*"
     },
     "autoload": {
         "psr-4": {
@@ -114,7 +114,7 @@ Now, we want to convert our model schema into SQL statements.
 To convert your schema into SQL and import to your database, you may run:
 
 ```
-$ lazy sql
+$ maghead sql
 ```
 ```
 Building Table SQL for MyApp\Model\BookSchema
@@ -131,7 +131,7 @@ Rebuilding Database Tables
 If you want to rebuild the tables to your database, you may specify `--rebuild` option to the end of command:
 
 ```
-$ lazy sql --rebuild
+$ maghead sql --rebuild
 ```
 ```
 Building Table SQL for MyApp\Model\BookSchema
@@ -147,7 +147,7 @@ Cleaning Up Model Schema Files
 If you want to clean up all auto-generated files, you may run:
 
 ```
-$ lazy schema clean
+$ maghead schema clean
 ```
 
 The command above will delete all auto-generated class files, but keep the
@@ -173,10 +173,10 @@ Oh if you forgot to write some model columns, you may add them now:
     ...
 ```
 
-Don't worry about it, just run `lazy schema` again, and it will show you the difference:
+Don't worry about it, just run `maghead schema` again, and it will show you the difference:
 
 ```
-$ lazy schema
+$ maghead schema
 ```
 ```
 Found schema classes
@@ -190,11 +190,11 @@ Comparing...
   + subtitle         varchar(260)    isa:str, label:Subtitle
 ```
 
-You don't need to write the alter table syntax by hands, LazyRecord provides a simple command tool 
+You don't need to write the alter table syntax by hands, Maghead provides a simple command tool 
 to help you migrate the database schema:
 
 ```
-$ lazy migrate automatic
+$ maghead migrate automatic
 ```
 ```
 Loading schema objects...
@@ -204,6 +204,7 @@ QueryOK: ALTER TABLE books ADD COLUMN subtitle varchar(260)
 
 The above command compares your database schema and your model schema, the migration manager generates the difference output,
 base on the difference, it generates the alter table SQL statements for you.
+
 
 
 
