@@ -14,6 +14,8 @@ Welcome to the LazyRecord wiki!
 
 [[Defining Schema]]
 
+[[Changing Schema]]
+
 [[Working with Repository]]
 
 [[Using Models]]
