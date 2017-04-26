@@ -12,15 +12,13 @@ Welcome to the LazyRecord wiki!
 
 [[Getting Started]]
 
-[[Setting up Configuration]]
-
-[[Creating Database]]
-
-[[Setting up Environment]]
-
 [[Writing Model Schema]]
 
 [[Using Template Schema]]
+
+[[Managing Databases]]
+
+[[Sharding]]
 
 [[Working with Repository]]
 
