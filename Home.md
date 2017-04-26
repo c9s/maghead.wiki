@@ -10,7 +10,7 @@ Welcome to the LazyRecord wiki!
 
 ## Getting Started
 
-[[Installation]]
+[[Getting Started]]
 
 [[Setting up Configuration]]
 
