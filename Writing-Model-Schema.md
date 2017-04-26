@@ -57,7 +57,7 @@ difference after you modified the schema files.
 If you want to see the diff output only, you may run:
 
 ```sh
-$ maghead migration diff
+$ maghead migrate diff
 ```
 
 To see the generated files, you may run `tree` to see the directory structure:
