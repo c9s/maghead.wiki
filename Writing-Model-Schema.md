@@ -9,9 +9,9 @@ Put the content below to the file:
 ```php
 <?php
 namespace MyApp\Model;
-use Maghead\Schema;
+use Maghead\DeclareSchema;
 
-class BookSchema extends Schema
+class BookSchema extends DeclareSchema
 {
     public function schema()
     {
@@ -38,8 +38,6 @@ Then you may run `schema` command to compile the schema into static class files:
 
 ```sh
 $ maghead schema
-```
-```
 Found schema classes
 Checking MyApp\Model\BookSchema...
 Done
@@ -59,7 +57,7 @@ difference after you modified the schema files.
 If you want to see the diff output only, you may run:
 
 ```sh
-$ maghead schema diff
+$ maghead migration diff
 ```
 
 To see the generated files, you may run `tree` to see the directory structure:
@@ -96,7 +94,7 @@ To load these classes in your application, you need to define autoload rules in 
 ```json
 {
     "require": {
-       "corneltek/magheadrecord": "*"
+       "maghead/maghead": "*"
     },
     "autoload": {
         "psr-4": {
@@ -204,6 +202,7 @@ QueryOK: ALTER TABLE books ADD COLUMN subtitle varchar(260)
 
 The above command compares your database schema and your model schema, the migration manager generates the difference output,
 base on the difference, it generates the alter table SQL statements for you.
+
 
 
 
