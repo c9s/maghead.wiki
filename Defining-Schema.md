@@ -37,27 +37,10 @@ class BookSchema extends DeclareSchema
 Then you may run `schema` command to compile the schema into static class files:
 
 ```sh
-$ maghead schema
+$ maghead schema build
 Found schema classes
 Checking MyApp\Model\BookSchema...
 Done
-Comparing...
-+ table 'books'              src/MyApp/Model/Book.php
-  + title            varchar(80)     isa:str, label:Book Title
-  + author           varchar(20)     isa:str, label:Book Author
-  + price            integer         isa:int, label:Book Price
-  + id               integer         isa:int
-```
-
-The `schema` subcommand is actually combined by two commands: "schema build"
-and "schema diff", which builds the class files and compares the schemaes with
-defined tables in database, It shows you the diff output, so you may know the
-difference after you modified the schema files.
-
-If you want to see the diff output only, you may run:
-
-```sh
-$ maghead migrate diff
 ```
 
 To see the generated files, you may run `tree` to see the directory structure:
