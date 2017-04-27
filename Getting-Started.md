@@ -23,11 +23,12 @@ php vendor/bin/maghead
 First, you need to create a config file in YAML format, and paste the config content to `db/config/database.yml`:
 
 ```sh
-$ mkdir -p db/config/database.yml
+$ mkdir -p db/config
 $ cat > db/config/database.yml
 ```
 
-And the content below is your config:
+Suppose your application code is located in `src/` directory, 
+then you should provide your schema path in following format:
 
 ```yaml
 ---
@@ -56,8 +57,9 @@ Please note the `vendor/autoload.php` is your application bootstrap script, if y
 
 The `schema.paths` denotes the paths where you define your model schema files.
 
-The `auto_id` denotes the auto-defined primary key (id), so you don't need to define the id primary key in every schema files.
-
+In the above config file, the `auto_id` means an id column with auto-increment
+integer primary key is automatically inserted into every schema class, so you
+don't need to declare an primary key id column in your every schema file.
 
 ### Connecting Configuration With The Command-line tool
 
@@ -95,26 +97,23 @@ Done
 
 ### Setting up Environment
 
-LazyRecord's connection manager manages your database connections. To initialise the database connection for your application, you need to setup `Maghead\ConfigLoader` to prepare the connection settings.
+Maghead connection manager manages your database connections. To initialise the database connection for your application, you need to setup `Maghead\ConfigLoader` to prepare the connection settings.
 
-You may now create a PHP script (which is the entry point of your application):
-
-```sh
-$ cat > app.php
-```
-
-And paste the content below to the file:
+Here is the simple bootstrap code:
 
 ```php
 <?php
+# app.php
 require 'vendor/autoload.php';
+
 use Maghead\ConfigLoader;
 use Maghead\Bootstrap;
+
 $config = ConfigLoader::loadFromFile( __DIR__ . '/db/config/database.yml');
 Bootstrap::setup($config);  // true -> prepare connection only
 ```
 
-Remember the auto-generated script file `vendor/autoload.php`? we need that autoloader script to load LazyRecord classes automatically through the spl_autoload_ functions.
+Remember the auto-generated script file `vendor/autoload.php`? we need that autoloader script to load Maghead classes automatically through the spl_autoload_ functions.
 
 And the `init` method initializes the data sources to ConnectionManager, but it won't
 create these connections unless you need to operate your model records.
