@@ -40,3 +40,7 @@ Welcome to the LazyRecord wiki!
 
 [[Advanced Model Schema]]
 
+## Contributing
+
+[[Setting up Development Environment]]
+
