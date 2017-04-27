@@ -35,20 +35,18 @@ $this->manyToMany( 'books', 'author_books' , 'book' );
 ## Usage
 
 ```php
-// has many
-$address = $author->addresses->create(array( 
+$address = $author->addresses->create([ 
     'address' => 'farfaraway'
-));
+]);
 
-$address->delete();
+$ret = $address->delete();
 
 // create related address
-$author->addresses[] = array( 'address' => 'Harvard' );
+$author->addresses[] = ['address' => 'Harvard'];
 
-$addresses = $author->addresses->items();
-is( 'Harvard' , $addresses[0]->address );
+$addresses = $author->addresses->items(); // array of Address 
 
-foreach( $author->addresses as $address ) {
+foreach ($author->addresses as $address ) {
     echo $address->address , "\n";
 }
 ```
