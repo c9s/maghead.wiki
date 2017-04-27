@@ -1,6 +1,5 @@
-Welcome to the LazyRecord wiki!
-
-## Requirement
+Requirement
+-----------
 
 - PHP 7
 - PHP Extensions:
@@ -8,7 +7,8 @@ Welcome to the LazyRecord wiki!
   - mysql, pgsql or sqlite
 
 
-## Getting Started
+Getting Started
+---------------
 
 [[Getting Started]]
 
