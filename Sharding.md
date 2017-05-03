@@ -1,3 +1,16 @@
+## Instance
+
+To define your database instance connections, simply define:
+
+```
+instance:
+  local:
+    dsn: 'mysql:host=localhost'
+    user: root
+```
+
+Please note that the instance definition doesn't include database name.
+
 ## Shard Mapping
 
 A shard mapping defines how do we allocate data on different shards.
@@ -36,20 +49,22 @@ The above operation select the read node from c1's shard `s1`. for read.
 And so, when dispatching a record, we select the chunk first, and then select
 the node for read/write on the related shard.
 
-A shard mapping config looks like this:
+A internal shard mapping config looks like this:
 
     'M_store_id' => [
-        'tables' => ['orders'], // This is something that we will define in the schema.
         'key' => 'store_id',
         'shards' => [ 's1', 's2' ],
-        'chunks' => [
-            'c1' => ['shard' => 's1', 'dbname' => 'db_c1'], // the dbname may override the dbname in the DSN of the shard.
-            'c2' => ['shard' => 's1', 'dbname' => 'db_c2'],
-            'c3' => ['shard' => 's1', 'dbname' => 'db_c3'],
-            'c4' => ['shard' => 's2', 'dbname' => 'db_c4'],
-            'c5' => ['shard' => 's2', 'dbname' => 'db_c5'],
-        ],
         'method' => 'hash',
+        'chunks' => [
+            536870912  => [ 'shard' => 'node1'],
+            1073741824 => [ 'shard' => 'node1'],
+            1610612736 => [ 'shard' => 'node1'],
+            2147483648 => [ 'shard' => 'node2'],
+            2684354560 => [ 'shard' => 'node2'],
+            3221225472 => [ 'shard' => 'node2'],
+            3758096384 => [ 'shard' => 'node3'],
+            4294967296 => [ 'shard' => 'node3'],
+        ],
     ],
 
 By default, the 'chunks' list is empty. So you have to create chunks first.
@@ -66,19 +81,19 @@ By default, the 'chunks' list is empty. So you have to create chunks first.
 ## Shard Manager
 
 Shard Manager manages the connections to shards. the connections used by shards
-are defined in the `data_source` section in the config file.
+are defined in the `databases` section in the config file.
 
 To create the shard manager, you need two arguments: Config object and
 ConnectionManager instance.
 
     use Maghead\Sharding\Manager\ShardManager;
 
-    $shardManager = new ShardManager($config, $connectionManager);
+    $shardManager = new ShardManager($config, $dataSourceManager);
 
-To get the shards used by one shard mapping, simply call `getShardsOf` with the
+To get the shards used by one shard mapping, simply call `loadShardCollectionOf` with the
 related shard mapping ID:
 
-    $shards = $shardManager->getShardsOf('M_store_id');
+    $shards = $shardManager->loadShardCollectionOf('M_store_id');
 
 The returned `$shards` is a `Maghead\Sharding\ShardCollection` instance.
 
@@ -87,15 +102,81 @@ collection instance:
 
     $dispatcher = $shards->createDispatcher();
 
-ShardManager also provides one factory method to help you create the shard dispatcher.
-To create the shard dispatcher, you need to pass the shard mapping ID to return
-the dispatcher that dispatches the shard node for specific sharding rule, e.g.:
+## Shard Operations
 
-    $dispatcher = $shardManager->createShardDispatcherOf('M_store_id');
+### Defining Shard Mapping
+
+To add a new shard mapping config:
+
+    maghead shard mapping add [mappingId] \
+            --key store_id \
+            --hash \
+            --shards "s1,s2,s3" \
+            --chunks 32
+
+To remove a shard mapping config:
+
+    maghead shard mapping remove [mappingId]
+
+### Allocating Shard
+
+Create an empty shard with the corresponding schema.
+
+    maghead shard allocate \
+        --mapping [mappingIds] \
+        --instance [instanceId] \
+        [shardId]
+
+To use the allocate operation:
+
+    $config = ConfigLoader::loadFromFile('.../config.yml');
+    $o = new AllocateShard($config);
+    $o->allocate('local', 't1', 'M_store_id');
+
+The above command allocate a new node `t1` on `local` instance and initialize
+the schemas related to the shard mapping.
+
+Where `local` is the instance ID, `t1` is the node ID for the new shard, and
+`M_store_id` is the shard mapping ID defined in the config file.
 
 
+### Cloning Shard
 
+Clone an existing shard on the same instance.
 
+    maghead shard clone --instance [instanceId] [source shard] [dest shard]
+
+Before cloning the shard, be sure to have the mysql instance defined in the config.
+
+The ShardCloning operation uses mysqldbcopy to copy the database.
+
+To clone a shard in PHP code:
+
+    $config = ConfigLoader::loadFromFile('.../config.yml');
+    $o = new CloneShard($config);
+    $o->setDropFirst(true);
+    $o->clone('local', 't2', 'master');
+
+The above code creates a new node `t2` and copy the data from `master`.
+
+### Moving Shard
+
+Move a shard to an instance:
+
+    maghead shard move --instance [instanceId] nodeId
+
+### Pruning Shard
+
+Prune all rows that doesn't belong to the shard.
+
+    maghead shard prune --mapping [mappingId] [shard]
+
+Shard pruning finds all schema related to the shard mapping, and then iterate
+each collection to prune the rows that does not belong to the shard itself.
+
+    $config = ConfigLoader::loadFromFile('.../config.yml');
+    $o = new PruneShard($config, $logger);
+    $o->prune('M_store_id', $schemas, 't1');
 
 ## CRUD Operations
 
@@ -162,22 +243,12 @@ a new chunk list will be allocated in the shard mapping config:
         'key'    => 'store_id',
         'shards' => [ 's1', 's2' ],
         'chunks' => [
-            'c1' => ['shard' => 's1', 'dbname' => 'db_c1'], // the dbname may override the dbname in the DSN of the shard.
-            'c2' => ['shard' => 's1', 'dbname' => 'db_c2'],
-            'c3' => ['shard' => 's1', 'dbname' => 'db_c3'],
-            'c4' => ['shard' => 's2', 'dbname' => 'db_c4'],
-            'c5' => ['shard' => 's2', 'dbname' => 'db_c5'],
-        ],
-        'hash' => [
-            // pre-allocate more slices
-            't0' => 'c1',
-            't1' => 'c1',
-            't2' => 'c1',
-            't3' => 'c2',
-            't4' => 'c2',
-            't5' => 'c2',
-            // ...
-        ],
+            10000 => ['shard' => 's1' ], // the dbname may override the dbname in the DSN of the shard.
+            20000 => ['shard' => 's1' ],
+            30000 => ['shard' => 's1' ],
+            40000 => ['shard' => 's2' ],
+            50000 => ['shard' => 's2' ],
+        ]
     ],
 
 The chunk manager will then create the database schema on each chunk.
@@ -216,3 +287,7 @@ To split a chunk, please run the command below:
 
 The command above will split the chunk `c1` into 4 chunks by its shard targets.
 
+## Consistent Hashing libraries
+
+- dailymotion chash https://github.com/dailymotion/chash
+- flexihash https://github.com/pda/flexihash
