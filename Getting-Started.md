@@ -106,10 +106,10 @@ Here is the simple bootstrap code:
 # app.php
 require 'vendor/autoload.php';
 
-use Maghead\ConfigLoader;
-use Maghead\Bootstrap;
+use Maghead\Runtime\Config\FileConfigLoader;
+use Maghead\Runtime\Bootstrap;
 
-$config = ConfigLoader::loadFromFile( __DIR__ . '/db/config/database.yml');
+$config = FileConfigLoader::load( __DIR__ . '/db/config/database.yml');
 Bootstrap::setup($config);  // true -> prepare connection only
 ```
 
@@ -189,13 +189,13 @@ Remember the app.php file that you just created?
 <?php
 require '../../vendor/autoload.php';
 
-use Maghead\ConfigLoader;
-use Maghead\Bootstrap;
+use Maghead\Runtime\Config\FileConfigLoader;
+use Maghead\Runtime\Bootstrap;
 
 // **** include this line to use Todo quickly ****
 use Todos\Model\Todo;
 
-$config = ConfigLoader::loadFromFile('db/config/database.yml');
+$config = FileConfigLoader::load('db/config/database.yml');
 Bootstrap::setup($config);
 
 // **** define the todo ****
