@@ -15,6 +15,12 @@ You can also create compound index:
 $this->index('idx_general_order_query', ['org_id', 'store_id']);
 ```
 
+If you're using Postgresql, then you can use some special features like concurrently:
+
+```php
+$this->index('idx_salary', ['last_name', 'salary'])->concurrently();
+```
+
 ## Listing Indexes
 
 To list the indexes created in the database, maghead provides a useful command for you to list the indexes:
