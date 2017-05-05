@@ -21,6 +21,22 @@ If you're using Postgresql, then you can use some special features like concurre
 $this->index('idx_salary', ['last_name', 'salary'])->concurrently();
 ```
 
+### Defining Hash/Btree Index
+
+The third parameter of the index method is the index method, to define a btree index:
+
+```php
+$this->index('idx_general_order_query', ['org_id', 'store_id'], 'btree');
+```
+
+To define a hash index (you can also use the `using` method call to alter the index method):
+
+```php
+$this->index('idx_account', ['account'])->using('hash');
+```
+
+The `index` method returns a `CreateIndexQuery` object. For more details, please see https://github.com/c9s/SQLBuilder/blob/master/src/Universal/Query/CreateIndexQuery.php 
+
 ## Listing Indexes
 
 To list the indexes created in the database, maghead provides a useful command for you to list the indexes:
