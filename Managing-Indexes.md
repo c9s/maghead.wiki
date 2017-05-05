@@ -1,3 +1,22 @@
+## Defining Indexes
+
+To improve the query performance, you will probably need to define indexes. Maghead currently provides query helpers to help you create cross-platform queries, to define your indexes, please open your schema file, and then add few lines in the schema method:
+
+```php
+function schema() {
+    ....
+    $this->index('idx_book_title', ['title']);
+}
+```
+
+You can also create compound index:
+
+```php
+$this->index('idx_general_order_query', ['org_id', 'store_id']);
+```
+
+## Listing Indexes
+
 To list the indexes created in the database, maghead provides a useful command for you to list the indexes:
 (It's currently MySQL only feature), by default, it lists `master` node indexes:
 
