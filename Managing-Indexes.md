@@ -1,6 +1,6 @@
 ## Defining Indexes
 
-To improve the query performance, you will probably need to define indexes. Maghead currently provides query helpers to help you create cross-platform queries, to define your indexes, please open your schema file, and then add few lines in the schema method:
+To improve the query performance, you will probably need to define indexes. Maghead provides a bunch of query helpers to help you create cross-platform queries, to define your indexes, please open your schema file, and then add few lines in the schema method:
 
 ```php
 function schema() {
