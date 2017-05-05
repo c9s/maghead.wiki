@@ -30,6 +30,8 @@ Getting Started
 
 [[Migration]]
 
+[[Managing Indexes]]
+
 ## Advanced
 
 [[Using Connection Manager]]
