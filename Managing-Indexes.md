@@ -21,6 +21,22 @@ If you're using Postgresql, then you can use some special features like concurre
 $this->index('idx_salary', ['last_name', 'salary'])->concurrently();
 ```
 
+You can also create the index query object first, and then define the properties later:
+
+```php
+$this->index('idx_paid_orders')->on('orders', ['status', 'paid_amount']);
+```
+
+It's also possible to define a spatial index or fulltext index:
+
+```php
+$this->index('idx_location', 'location')->spatial();
+
+$this->index('idx_content', 'content')->fulltext();
+```
+
+Note that spatial index is a MySQL-only feature.
+
 ### Defining Unique Index
 
 And of course you can define an unique index:
