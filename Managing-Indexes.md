@@ -21,6 +21,14 @@ If you're using Postgresql, then you can use some special features like concurre
 $this->index('idx_salary', ['last_name', 'salary'])->concurrently();
 ```
 
+### Defining Unique Index
+
+And of course you can define an unique index:
+
+```php
+$this->index('idx_order_uuid', ['order_uuid'])->unique();
+```
+
 ### Defining HASH/BTREE Index
 
 The third parameter of the index method is the index method, to define a btree index:
