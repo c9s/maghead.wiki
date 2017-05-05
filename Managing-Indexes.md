@@ -21,7 +21,7 @@ If you're using Postgresql, then you can use some special features like concurre
 $this->index('idx_salary', ['last_name', 'salary'])->concurrently();
 ```
 
-### Defining Hash/Btree Index
+### Defining HASH/BTREE Index
 
 The third parameter of the index method is the index method, to define a btree index:
 
