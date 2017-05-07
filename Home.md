@@ -16,6 +16,8 @@ Getting Started
 
 [[Changing Schema]]
 
+[[Defining Column Validator]]
+
 [[Defining Relationship]]
 
 [[Working with Repository]]
