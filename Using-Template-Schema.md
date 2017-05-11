@@ -1,4 +1,4 @@
-You can use LazyRecord\Schema\TemplateSchema to share the same schema across different table or make them slightly different, here is the sample code:
+You can use `Maghead\Schema\TemplateSchema` to share the same schema across different table or make them slightly different, here is the sample code:
 
 ```php
 <?php
