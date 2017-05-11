@@ -2,8 +2,10 @@ You can use LazyRecord\Schema\TemplateSchema to share the same schema across dif
 
 ```php
 <?php
+
 namespace App\Model;
-use LazyRecord\Schema\SchemaDeclare;
+
+use Maghead\Schema\DeclareSchema;
 use LazyRecord\Schema\TemplateSchema;
 
 abstract class MetricValueSchema extends TemplateSchema
@@ -24,8 +26,9 @@ abstract class MetricValueSchema extends TemplateSchema
         $this->hasOne('unit', 'App\Model\MetricUnitSchema', 'id', 'unit_id');
     }
 
-    public function provideSchemas() {
-        $schemas = array();
+    public function provideSchemas()
+    {
+        $schemas = [];
 
         $schema = new self;
         $schema->table('clicks');
