@@ -28,6 +28,8 @@ Getting Started
 
 [[Managing Databases]]
 
+[[Seeding]]
+
 ## Production
 
 [[Migration]]
