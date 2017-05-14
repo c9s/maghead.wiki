@@ -1,4 +1,7 @@
-### Defining Seed Scripts
+Seed Script is used to create a set of base data that helps you to setup the application. for example, you might need to
+create the city records for the city name selector, then you can define a CitySeed that creates the City names into the database.
+
+### Defining Seed Script
 
 To define a basedata seed script:
 
