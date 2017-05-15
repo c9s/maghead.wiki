@@ -46,6 +46,8 @@ Getting Started
 
 [[Advanced Model Schema]]
 
+[[Working With Schema API]]
+
 ## Contributing
 
 [[Setting up Development Environment]]
