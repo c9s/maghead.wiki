@@ -117,6 +117,17 @@ Remember the auto-generated script file `vendor/autoload.php`? we need that auto
 
 The `Bootstrap::setup` will setup the data source manager and connection manager automatically.
 
+`Bootstrap::setup` saves the config object in `Bootstrap::$config` static property.
+`Bootstrap::getConfig()` could be used to get the config object of the current environment.
+
+The prototype of `Bootstrap::setup` is:
+
+```
+public static function setup(Config $config, DataSourceManager $dataSourceManager = null)
+```
+
+If `$dataSourceManager` argument is not given, then `Maghead\Runtime\DataSourceManager::getInstance()` singleton will be used. Therefore, you can get the corresponding data source manager instance via `Maghead\Runtime\DataSourceManager::getInstance()`.
+
 Now, please run this script to make sure it works for you:
 
 ```sh
