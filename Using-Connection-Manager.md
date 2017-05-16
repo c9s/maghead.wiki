@@ -24,6 +24,8 @@ use Maghead\Manager\DataSourceManager;
 $dsm = DataSourceManager::getInstance();
 ```
 
+Before getting the global data source manager object to use, be sure to setup the environment via `Bootstrap::setup`.
+
 The code below could be used to create the data source manager separately:
 
 ```php
