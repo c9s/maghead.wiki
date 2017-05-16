@@ -97,7 +97,7 @@ Done
 
 ### Setting up Environment
 
-Maghead connection manager manages your database connections. To initialise the database connection for your application, you need to setup `Maghead\ConfigLoader` to prepare the connection settings.
+Maghead connection manager manages your database connections. To initialise the database connection for your application, you need to setup `Maghead\Runtime\Config\FileConfigLoader` to prepare the connection settings.
 
 Here is the simple bootstrap code:
 
@@ -115,8 +115,7 @@ Bootstrap::setup($config);  // true -> prepare connection only
 
 Remember the auto-generated script file `vendor/autoload.php`? we need that autoloader script to load Maghead classes automatically through the spl_autoload_ functions.
 
-And the `init` method initializes the data sources to ConnectionManager, but it won't
-create these connections unless you need to operate your model records.
+The `Bootstrap::setup` will setup the data source manager and connection manager automatically.
 
 Now, please run this script to make sure it works for you:
 
