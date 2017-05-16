@@ -165,7 +165,25 @@ class TodoSchema extends DeclareSchema
 }
 ```
 
-And then running the command below should show you the list
+To make the schema classes to be loaded easily, you can add the classmap or psr-4 class loading rules to your composer.json like this:
+
+```json
+{
+    "autoload-dev": {
+        "classmap": ["tests"],
+        "psr-4": {
+            "AuthorBooks\\": "examples/books/",
+            "MetricApp\\": "examples/metric/",
+            "PageApp\\": "examples/page/",
+            "StoreApp\\": "tests/apps/StoreApp/",
+            "TestApp\\": "tests/apps/TestApp/",
+            "Todos\\": "examples/todos/src/Todos/"
+        }
+    }
+}
+```
+
+Then you should be able to get the schemas via the schema list command:
 
 ```sh
 maghead schema list
