@@ -16,6 +16,14 @@ To connect to an instance:
 $conn = $conns->connectInstance('local'); // This returns Maghead\Runtime\Connection
 ```
 
+To get the global data source manager object:
+
+```php
+use Maghead\Manager\DataSourceManager;
+
+$dsm = DataSourceManager::getInstance();
+```
+
 The code below could be used to create the data source manager separately:
 
 ```php
