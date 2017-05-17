@@ -22,6 +22,8 @@ Getting Started
 
 [[Working with Repository]]
 
+[[Transactions]]
+
 [[Using Models]]
 
 [[Built-in Mixin Schemas]]
