@@ -145,7 +145,7 @@ Put the content below the the file `src/TodoApp/Model/TodoSchema.php`:
 
 namespace TodoApp\Model;
 
-use Maghead\DeclareSchema;
+use Maghead\Schema\DeclareSchema;
 
 class TodoSchema extends DeclareSchema
 {
