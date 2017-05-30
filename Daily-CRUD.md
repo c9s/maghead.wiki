@@ -52,7 +52,10 @@ if ($ret->error) {
 }
 ```
 
-Please note the `createAndLoad` method executes two SQL statements: 1. insert the row.  2. select the row.
+Please note the `createAndLoad` method executes two SQL statements:
+
+1. Insert the row.
+2. Select the row with the lastInsertId
 
 
 The record instance (domain object) provides few methods to help you get the correct data.
