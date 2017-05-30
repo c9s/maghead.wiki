@@ -1,3 +1,42 @@
+Once you've defined your schema, you should be able to start using the model class. For example, if you have `UserSchema`, then you should have `User`, `UserCollection` and `UserRepo`.
+
+We will demonstrate the CRUD operations:
+
+To create an User object:
+
+```php
+use UserBundle\Model\User;
+$ret = User::create([ 
+   'account' => 'c9s',
+   'password' => 's3cket',
+ ]);
+```
+
+The returned `$ret` object is `Maghead\Runtime\Result`, you can use the result object to check if the record is created successfully:
+
+```php
+if ($ret->error) {
+   // handle error
+   die($ret->message);
+}
+```
+
+`$ret->error` will be true if some error occurred, and then you can use `$ret->message` to get the error message.
+
+In order to reduce the runtime overhead and to improve the flexibility for customization, `Model::create` does not catch the exceptions, so if you need to handle `PDOException`, then you should wrap the code with the *try and catch* block:
+
+```php
+try {
+   $ret = User::create($args);
+   ...
+} catch (PDOException $e) {
+   ...
+}
+```
+
+
+
+
 The record instance (domain object) provides few methods to help you get the correct data.
 
 To get the current key of the record (primary key):
