@@ -274,6 +274,8 @@ foreach ($todos as $todo ) {
 
 For more details, please see the example code <https://github.com/maghead/maghead/tree/master/examples/todos>
 
+For more details about the CRUD operations, please see [[Daily CRUD]]
+
 
 
 
