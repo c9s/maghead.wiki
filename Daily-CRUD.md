@@ -127,3 +127,9 @@ $record->setData([
    'last_name' => 'Cook',
 ]);
 ```
+
+
+### See Also
+
+If you have more than one database to manipulate the data, please visit [[Working with Repository]] to work on one table with multiple database connections.
+
