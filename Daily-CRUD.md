@@ -34,7 +34,25 @@ try {
 }
 ```
 
+If you need to load the record immediately, you can call `createAndLoad` to return the created record object:
 
+```php
+$user = User::createAndLoad($args);
+if (false === $user) {
+    // false will be returned if error happened.
+}
+```
+
+To get the result, you may pass a referenced variable:
+
+```php
+$user = User::createAndLoad($args, $ret);
+if ($ret->error) {
+   // ... handle error here.
+}
+```
+
+Please note the `createAndLoad` method executes two SQL statements: 1. insert the row.  2. select the row.
 
 
 The record instance (domain object) provides few methods to help you get the correct data.
