@@ -81,6 +81,37 @@ $field = $record->getKeyName();
 var_dump($field);  // => string "id"
 ```
 
+To update the record (row) in the database:
+
+```php
+$ret = $user->update([
+   'email' => 'mj@gmail.com',
+]);
+```
+
+Again, you can check the result by checking `$ret->error`:
+
+```php
+$ret = $user->update([
+   'email' => 'mj@gmail.com',
+]);
+if ($ret->error) {
+   ....
+}
+```
+
+To delete the record, you can do:
+
+```php
+$ret = $user->delete();
+if ($ret->error) {
+   ....
+}
+```
+
+
+
+
 To get the data stash:
 
 ```php
