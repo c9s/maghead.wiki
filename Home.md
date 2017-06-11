@@ -40,6 +40,8 @@ Getting Started
 
 ## Advanced
 
+[[Cookbook]]
+
 [[Using Connection Manager]]
 
 [[Sharding]]
